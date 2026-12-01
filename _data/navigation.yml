@@ -6,10 +6,17 @@
 #
 # NOTE that only one of the CV options should be selected, the first is for the
 #      Markdown formatted page while the second is generated using JSON.
+#
+# exit: true → after home section tabs (Main / Publications / Others).
+#              Home scrollspy inserts section links before these.
 
 main:
   - title: "Main"
     url: /#main
+
+  - title: "Blog"
+    url: /blog/
+    exit: true
     
   # - title: "CV (JSON)"
   #   url: /cv-json/

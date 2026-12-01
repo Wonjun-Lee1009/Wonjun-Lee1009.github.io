@@ -37,6 +37,16 @@
       var isMobile = window.matchMedia('(max-width: 925px)').matches;
       if (!isMobile) return;
 
+      // Main is "/#main". Every page also has <div id="main">, so without this
+      // check a Blog → Main tap scrolls the current page instead of going home.
+      var dest;
+      try {
+        dest = new URL(link.href, window.location.href);
+      } catch (err) {
+        return;
+      }
+      if (dest.pathname !== window.location.pathname) return;
+
       var href = link.getAttribute('href') || '';
       var idx = href.indexOf('#');
       if (idx === -1) return;
@@ -55,6 +65,8 @@
         : Math.max(0, section.getBoundingClientRect().top + window.scrollY - HEADER);
 
       window.scrollTo({ top: top, behavior: 'smooth' });
+      dropdown.classList.remove('is-open');
+      toggle.classList.remove('close');
     });
 
     function syncByWidth() {

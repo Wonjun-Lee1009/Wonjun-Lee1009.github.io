@@ -228,6 +228,18 @@
       }
     }
 
+    /* Blog: Others 바로 옆. 외부/다른 페이지 느낌의 아이콘. */
+    .wonjun-nav__exit {
+      flex-shrink: 0;
+    }
+
+    .wonjun-nav__exit-icon {
+      margin-left: 0.28em;
+      font-size: 0.72em;
+      vertical-align: 0.08em;
+      opacity: 0.8;
+    }
+
     #theme-toggle {
       a {
         width: 25px;

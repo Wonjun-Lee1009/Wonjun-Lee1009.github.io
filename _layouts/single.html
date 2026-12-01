@@ -16,7 +16,11 @@ layout: default
   {% endunless %}
 {% endif %}
 
-<div id="main" role="main">
+{% assign show_author_profile = false %}
+{% if page.author_profile or layout.author_profile %}
+  {% assign show_author_profile = true %}
+{% endif %}
+<div id="main" role="main"{% unless show_author_profile %} class="main--no-sidebar"{% endunless %}>
   {% include sidebar.html %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
@@ -40,9 +44,16 @@ layout: default
           <p> {{ page.type }}, <i>{{ page.venue | replace: '(', '(<strong>' | replace: ')', '</strong>)' }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.date %}
           <p><i>{{ page.venue | replace: '(', '(<strong>' | replace: ')', '</strong>)' }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif page.id and page.date %}
+          <p class="blog-post-byline">
+            {% if page.categories[0] %}<span class="blog-post-kicker">{{ page.categories | first }}</span><span class="blog-post-nav__sep" aria-hidden="true">·</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %m. %d." }}</time>
+          </p>
         {% elsif page.date %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}    
+        {% endif %}
+        {% if page.id %}
+          {% include blog-post-nav.html %}
+        {% endif %}
         </header>
       {% endunless %}
 

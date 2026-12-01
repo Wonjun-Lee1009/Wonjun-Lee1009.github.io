@@ -1,0 +1,94 @@
+{% include base_path %}
+{% comment %}
+  Language row (English | 中文 | 한국어) + small on-this-page TOC.
+  TOC links are filled by JS from .page__content h2.
+{% endcomment %}
+<nav class="blog-post-nav" aria-label="Post navigation" data-blog-post-nav>
+  {% if page.translations or page.lang %}
+  <p class="blog-post-nav__langs">
+    {% assign langs = page.translations %}
+    {% unless langs %}
+      {% assign langs = site.blog_languages %}
+    {% endunless %}
+    {% for item in langs %}
+      {% unless forloop.first %}<span class="blog-post-nav__sep" aria-hidden="true">|</span>{% endunless %}
+      {% assign is_current = false %}
+      {% if item.code == page.lang %}{% assign is_current = true %}{% endif %}
+      {% if item.url and item.url != '' and is_current == false %}
+        <a href="{% if item.url contains '://' %}{{ item.url }}{% else %}{{ base_path }}{{ item.url }}{% endif %}">{{ item.label }}</a>
+      {% elsif is_current %}
+        <span class="blog-post-nav__lang is-current">{{ item.label }}</span>
+      {% else %}
+        <span class="blog-post-nav__lang is-disabled" title="Coming soon">{{ item.label }}</span>
+      {% endif %}
+    {% endfor %}
+  </p>
+  {% endif %}
+
+  <div class="blog-post-nav__toc" hidden>
+    <p class="blog-post-nav__toc-label">On this page</p>
+    <ol class="blog-post-nav__toc-list" data-toc-list></ol>
+  </div>
+</nav>
+
+<script>
+(function () {
+  function buildToc() {
+    var root = document.querySelector("[data-blog-post-nav]");
+    if (!root) return;
+
+    var content = document.querySelector(".page__content");
+    var tocWrap = root.querySelector(".blog-post-nav__toc");
+    var list = root.querySelector("[data-toc-list]");
+    if (!content || !tocWrap || !list) return;
+
+    var HEADER = 80;
+    var headings = Array.prototype.slice.call(content.querySelectorAll("h2"));
+    if (!headings.length) return;
+
+    list.innerHTML = "";
+
+    function slugify(text, i) {
+      var base = (text || "")
+        .toLowerCase()
+        .replace(/[^\w\uac00-\ud7a3]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      return base || ("section-" + (i + 1));
+    }
+
+    headings.forEach(function (h, i) {
+      if (!h.id) {
+        var id = slugify(h.textContent, i);
+        var n = 2;
+        var candidate = id;
+        while (document.getElementById(candidate)) {
+          candidate = id + "-" + n;
+          n += 1;
+        }
+        h.id = candidate;
+      }
+
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = (i + 1) + ". " + h.textContent.replace(/^\s*\d+\.\s*/, "").trim();
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var top = Math.max(0, h.getBoundingClientRect().top + window.scrollY - HEADER);
+        window.scrollTo({ top: top, behavior: "smooth" });
+        if (history.replaceState) history.replaceState(null, "", "#" + h.id);
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+
+    tocWrap.hidden = false;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", buildToc);
+  } else {
+    buildToc();
+  }
+})();
+</script>

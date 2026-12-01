@@ -11,6 +11,7 @@
     if (!nav) return;
 
     var homeSections = Array.prototype.slice.call(document.querySelectorAll('.home-section'));
+    if (!homeSections.length) return;
     if (homeSections.length) {
       var visible = nav.querySelector('.wonjun-nav__links');
       if (visible) {
@@ -36,8 +37,12 @@
           }
 
           var liVisible = makeItem();
-          if (themeToggle && themeToggle.parentNode === visible) {
-            visible.insertBefore(liVisible, themeToggle);
+          // Keep exit links (Blog) and the theme toggle on the right.
+          var insertBefore =
+            visible.querySelector('.wonjun-nav__exit') ||
+            (themeToggle && themeToggle.parentNode === visible ? themeToggle : null);
+          if (insertBefore) {
+            visible.insertBefore(liVisible, insertBefore);
           } else {
             visible.appendChild(liVisible);
           }
@@ -51,6 +56,11 @@
       var href = a.getAttribute('href') || '';
       var i = href.indexOf('#');
       if (i === -1) return;
+      // Only treat same-page section links as scroll targets.
+      try {
+        var u = new URL(a.href, window.location.href);
+        if (u.pathname !== window.location.pathname) return;
+      } catch (err) {}
       var id = href.slice(i + 1).split(/[?#]/)[0];
       if (!id) return;
       var section = document.getElementById(id);
@@ -61,6 +71,8 @@
 
     function setActive(id) {
       nav.querySelectorAll('.masthead__menu-item').forEach(function (el) {
+        // Leave exit links (Blog) alone — their selected state is page-based.
+        if (el.classList.contains('wonjun-nav__exit')) return;
         el.classList.remove('selected');
       });
 
@@ -100,8 +112,12 @@
       var target = pairs.find(function (x) { return x.id === hash; });
       if (target) {
         var top = target.id === 'main' ? 0 : Math.max(0, getTop(target.section) - HEADER);
+        // #main is the page wrapper; native hash scroll lands mid-page. Force top.
         window.scrollTo(0, top);
         setActive(target.id);
+        if (target.id === 'main') {
+          requestAnimationFrame(function () { window.scrollTo(0, 0); });
+        }
       }
     }
   }

@@ -8,6 +8,7 @@
   margin-top: 0em;
   padding-left: 1em;
   padding-right: 1em;
+  padding-top: 1.25rem; /* fixed masthead 아래로 제목이 붙지 않게 */
   animation: intro 0.3s both;
   animation-delay: 0.35s;
 
@@ -23,6 +24,11 @@
       margin-top: 0;
       padding-top: 2.5em;
     }
+  }
+
+  /* 프로필 없는 글: 제목이 헤더선에 붙지 않게 조금 더 */
+  &.main--no-sidebar {
+    padding-top: 1.75rem;
   }
 }
 
@@ -73,6 +79,18 @@
     .page__share {
       @include full();
     }
+  }
+}
+
+/* Blog posts etc.: no author sidebar → use the full content column. */
+#main.main--no-sidebar .page {
+  @include breakpoint($large) {
+    width: 100%;
+    float: none;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    max-width: none;
   }
 }
 

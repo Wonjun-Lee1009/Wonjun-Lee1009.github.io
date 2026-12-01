@@ -20,8 +20,26 @@
             {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-              <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+            {% assign is_selected = false %}
+            {% assign on_blog_index = false %}
+            {% if page.url == '/blog/' or page.url == '/blog/index.html' %}
+              {% assign on_blog_index = true %}
+            {% endif %}
+            {% comment %} Only the blog list is "current". Post pages keep Blog clickable. {% endcomment %}
+            {% if link.exit and on_blog_index %}
+              {% assign is_selected = true %}
+            {% elsif page.url contains link.url and link.url != '/' and link.exit != true %}
+              {% assign is_selected = true %}
+            {% endif %}
+            {% assign link_label = link.title %}
+            {% assign link_href = domain | append: link.url %}
+            {% comment %} Blog/post → Home should land at the top, not scroll to #main. {% endcomment %}
+            {% if link.title == 'Main' and page.url contains '/blog' %}
+              {% assign link_label = 'Home' %}
+              {% assign link_href = base_path | append: '/' %}
+            {% endif %}
+            <li class="masthead__menu-item{% if link.exit %} wonjun-nav__exit{% endif %}{% if is_selected %} selected{% endif %}">
+              <a href="{{ link_href }}">{{ link_label }}{% if link.exit %}{% unless page.url contains '/blog' %} <i class="fa-solid fa-arrow-up-right-from-square wonjun-nav__exit-icon" aria-hidden="true"></i>{% endunless %}{% endif %}</a>
             </li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item wonjun-nav__tail">

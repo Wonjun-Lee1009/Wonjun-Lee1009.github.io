@@ -174,7 +174,7 @@ publication_category:
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
-future                   : true
+future                   : false
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
 talkmap_link             : false      #change to true to add link to talkmap on talks page
 comments:
@@ -331,11 +331,11 @@ defaults:
       type: posts
     values:
       layout: single
-      author_profile: true
-      read_time: true
+      author_profile: false
+      read_time: false
       comments: true
-      share: true
-      related: true
+      share: false
+      related: false
   # _pages
   - scope:
       path: ""
@@ -443,9 +443,30 @@ whitelist:
 #  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
 #  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
 #  - <base_path/my-awesome-category/index.html ~> path: /
+# Blog list. Posts set `categories` to one of these titles.
+# Slug is the tab id and the #hash on /blog/.
+blog_categories:
+  - title: "Notes"
+    slug: notes
+  - title: "Research"
+    slug: research
+
+# Default language row on posts (English | 中文 | 한국어).
+# Override per post with `translations:` / `lang:`.
+blog_languages:
+  - code: en
+    label: English
+    url: ""
+  - code: zh
+    label: 中文
+    url: ""
+  - code: ko
+    label: 한국어
+    url: ""
+
 category_archive:
   type: liquid
-  path: /categories/
+  path: /blog/
 tag_archive:
   type: liquid
   path: /tags/
