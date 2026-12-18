@@ -26,26 +26,30 @@
       {% assign project_href = base_path | append: post.url %}
     {% endif %}
 
-    {% if post.paperurl or post.codeurl or post.slidesurl or post.posterurl or post.bibtexurl %}
+    {% if post.paperurl or post.openreviewurl or post.codeurl or post.slidesurl or post.posterurl or post.bibtexurl %}
       <br/>
       <span style="font-size: smaller">
         {% if post.paperurl %}
           <a href="{{ post.paperurl }}" target="_blank" rel="noopener noreferrer">Paper</a>
         {% endif %}
-        {% if post.codeurl %}
+        {% if post.openreviewurl %}
           {% if post.paperurl %} | {% endif %}
+          <a href="{{ post.openreviewurl }}" target="_blank" rel="noopener noreferrer">OpenReview</a>
+        {% endif %}
+        {% if post.codeurl %}
+          {% if post.paperurl or post.openreviewurl %} | {% endif %}
           <a href="{{ post.codeurl }}" target="_blank" rel="noopener noreferrer">Code</a>
         {% endif %}
         {% if post.slidesurl %}
-          {% if post.paperurl or post.codeurl %} | {% endif %}
+          {% if post.paperurl or post.openreviewurl or post.codeurl %} | {% endif %}
           <a href="{{ post.slidesurl }}" target="_blank" rel="noopener noreferrer">Slides</a>
         {% endif %}
         {% if post.posterurl %}
-          {% if post.paperurl or post.codeurl or post.slidesurl %} | {% endif %}
+          {% if post.paperurl or post.openreviewurl or post.codeurl or post.slidesurl %} | {% endif %}
           <a href="{{ post.posterurl }}" target="_blank" rel="noopener noreferrer">Poster</a>
         {% endif %}
         {% if post.bibtexurl %}
-          {% if post.paperurl or post.codeurl or post.slidesurl or post.posterurl %} | {% endif %}
+          {% if post.paperurl or post.openreviewurl or post.codeurl or post.slidesurl or post.posterurl %} | {% endif %}
           <a href="{{ post.bibtexurl }}">Bibtex</a>
         {% endif %}
       </span>

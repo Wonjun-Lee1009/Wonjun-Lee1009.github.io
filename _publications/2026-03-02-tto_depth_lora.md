@@ -8,6 +8,7 @@ date: 2026-12-18
 pub_year: 2027
 venue: 'International Conference on Learning Representations (ICLR)'
 paperurl: 'https://arxiv.org/abs/2603.01765'
+openreviewurl: 'https://openreview.net/forum?id=j72z64J0bv'
 authors: Minseok Seo*, Wonjun Lee*, Jaehyuk Jang, Changick Kim (* indicates equal contribution)
 header:
   image: ''
