@@ -43,7 +43,7 @@ layout: default
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue | replace: '(', '(<strong>' | replace: ')', '</strong>)' }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.date %}
-          <p><i>{{ page.venue | replace: '(', '(<strong>' | replace: ')', '</strong>)' }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          <p><i>{{ page.venue | replace: '(', '(<strong>' | replace: ')', '</strong>)' }}</i>, {% if page.pub_year %}{{ page.pub_year }}{% else %}{{ page.date | default: "1900-01-01" | date: "%Y" }}{% endif %} </p>
         {% elsif page.id and page.date %}
           <p class="blog-post-byline">
             {% if page.categories[0] %}<span class="blog-post-kicker">{{ page.categories | first }}</span><span class="blog-post-nav__sep" aria-hidden="true">·</span>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %m. %d." }}</time>

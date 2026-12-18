@@ -16,7 +16,7 @@
         {% endif %}
         {% if post.venue %}
           {% if post.authors %}<br/>{% endif %}
-          <i>{{ post.venue | replace: '(', '(<strong>' | replace: ')', '</strong>)' }}</i>{% if post.date %}, {{ post.date | default: "1900-01-01" | date: "%Y" }}{% endif %}
+          <i>{{ post.venue | replace: '(', '(<strong>' | replace: ')', '</strong>)' }}</i>{% if post.pub_year %}, {{ post.pub_year }}{% elsif post.date %}, {{ post.date | default: "1900-01-01" | date: "%Y" }}{% endif %}
         {% endif %}
       </span>
     {% endif %}
